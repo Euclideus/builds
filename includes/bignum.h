@@ -39,7 +39,6 @@ typedef struct bit_array_float{
 
 BIGNUM_API void ShiftBitsLeft(bit_array *ba,uint64_t n);
 BIGNUM_API void ShiftBitsLeftAndResize(bit_array *ba,uint64_t n);
-BIGNUM_API void ShiftBitsLeftAndResizeWithLeadingZeros(bit_array *ba,uint64_t n);
 BIGNUM_API void ShiftBitsRight(bit_array *ba,uint64_t n);
 BIGNUM_API uint64_t AddBits(uint64_t x,uint64_t y,uint64_t *carry);
 BIGNUM_API uint64_t SubtractBits(uint64_t x,uint64_t y,uint64_t *borrow);
@@ -202,4 +201,6 @@ BIGNUM_API char PSS256Decode(uint8_t *message,uint64_t msglen,bit_array *pss256)
 BIGNUM_API bit_array *PSS256Encode(uint8_t *message,uint64_t msglen,cha_cha_20_state *ccs);
 BIGNUM_API bit_array *PSS256Hash(uint8_t *message,uint64_t msglen,bit_array *salt);
 BIGNUM_API bit_array *HMACSHA256(uint8_t *key,uint64_t key_sz,uint8_t *message,uint64_t message_sz);
+BIGNUM_API bit_array *HKDF256Expand(bit_array *prk0,bit_array *ctx_info0,uint64_t olen);
+BIGNUM_API bit_array *HKDF256Extract(uint8_t *salt0,uint64_t salt_sz,uint8_t *ikm0,uint64_t ikm0_sz);
 #endif
