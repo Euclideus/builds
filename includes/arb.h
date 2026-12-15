@@ -61,7 +61,7 @@ opqrstuvwxyz"
 klmnopqrstuvwxyz"
 #define STREXN  "\?\'\"!#$%&()*<=>@[]^_`{}~:+-,.;\\/ |ABCDEFGHIJKLMNOPQRSTUVWXY\
 Zabcdefghijklmnopqrstuvwxyz"
-#define STREX1  "\n\t\v\b\r\f\a\\\?\'\" !#$%&()+-*/,:;<=>@[]^_`{|}~."
+#define STREX1  "\n\t\v\b\r\f\a\\\?\'\" !#$%&()+-*/,:;<=>@[]^`{|}~."
 #define STREX2  "\n\t\v\b\r\f\a "
 #define STREX3  "\n\t\v\b\r\f\a\\ ,/:;|"
 #define STREX4  "0123456789"
@@ -946,7 +946,7 @@ ARB_API double PrimeCount(double,int32_t);
 ARB_API double **PrimeFactorsSmall(double,double *);
 ARB_API double **PrimeFactors2(double,volatile char *);
 ARB_API int32_t PrimeNumber(int32_t);
-ARB_API double *PrimeNumbers(double,char *);
+ARB_API double *PrimeNumbers(double,volatile char *);
 ARB_API double *PrimeNumbersRange(double,double,volatile char *);
 ARB_API void PrimeNumbersSieve(double,uint64_t,uint64_t,bit_array *,
                                double **);

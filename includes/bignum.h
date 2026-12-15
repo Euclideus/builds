@@ -116,7 +116,7 @@ BIGNUM_API void RandomizeBitArray(bit_array *ba,cha_cha_20_state *ccstate);
 BIGNUM_API char MillerRabinPrimeTest(bit_array *n,int32_t k,cha_cha_20_state *seed,volatile char *cancel);
 BIGNUM_API void GetPrimePair(bit_array **prime1,bit_array **prime2,uint64_t nbits,uint64_t mr_its,
                              cha_cha_20_state *seed,
-                             char *abort);
+                             volatile char *abort);
 BIGNUM_API bit_array *ModInverseBinaryExtendedEuclidean(bit_array *a,bit_array *m);
 BIGNUM_API bit_array *MontgomeryReduce(bit_array *t,bit_array *n,bit_array *nprime,volatile char *cancel);
 BIGNUM_API bit_array *MontgomeryMultiply(bit_array *a,bit_array *b,bit_array *n,bit_array *nprime,
@@ -184,15 +184,15 @@ BIGNUM_API char CiosMillerRabinPrimeTestSub(const uint64_t *N,uint64_t L,uint64_
 BIGNUM_API char CiosMillerRabinPrimeTest(bit_array *n,uint64_t k,cha_cha_20_state *ccstate,volatile char *cancel);
 BIGNUM_API uint32_t FastBitArrayMod32(bit_array *N,uint32_t p);
 BIGNUM_API void PrimeSearch(bit_array **prime1,bit_array *prime2,double *primes,
-                            uint64_t mr_its,cha_cha_20_state *seed,char *abort);
+                            uint64_t mr_its,cha_cha_20_state *seed,volatile char *abort);
 BIGNUM_API void GenerateRsaKeys(uint64_t nbits,uint64_t nits_mr,bit_array **publ_n,bit_array **publ_e,
                                 bit_array **priv_p,bit_array **priv_q,bit_array **priv_d,bit_array **dp,
                                 bit_array **dq,bit_array **qInv,cha_cha_20_state *ccstate,
-                                char *cancel);
+                                volatile char *cancel);
 BIGNUM_API bit_array *CiosPowModBitArrays(bit_array *base,bit_array *exponent,bit_array *mod,volatile char *cancel);
 BIGNUM_API bit_array *CRTPowModBitArrays(bit_array *cipher,bit_array *p,bit_array *q,bit_array *d,
                                          bit_array *dp,bit_array *dq,bit_array *qInv,
-                                         char *cancel);
+                                         volatile char *cancel);
 BIGNUM_API bit_array *MaskGenerationFunction1(uint8_t *seed,uint64_t seedByteCount,uint64_t maskBitCount);
 BIGNUM_API uint8_t *OAEP256Decode(char *label,bit_array *oaep256,uint64_t *message_size);
 BIGNUM_API bit_array *OAEP256Encode(char *label,uint8_t *message,uint64_t message_size,cha_cha_20_state *ccs);
@@ -203,4 +203,15 @@ BIGNUM_API bit_array *PSS256Hash(uint8_t *message,uint64_t msglen,bit_array *sal
 BIGNUM_API bit_array *HMACSHA256(uint8_t *key,uint64_t key_sz,uint8_t *message,uint64_t message_sz);
 BIGNUM_API bit_array *HKDF256Expand(bit_array *prk0,bit_array *ctx_info0,uint64_t olen);
 BIGNUM_API bit_array *HKDF256Extract(uint8_t *salt0,uint64_t salt_sz,uint8_t *ikm0,uint64_t ikm0_sz);
+BIGNUM_API void GetSafePrimePair(bit_array **safe_prime_p,bit_array **prime_q,uint64_t nbits,uint64_t mr_its,
+                                 cha_cha_20_state *seed,
+                                 volatile char *abort);
+BIGNUM_API void SafePrimeSearch(bit_array **safe_prime_p,bit_array **prime_q,double *primes,
+                                uint64_t mr_its,cha_cha_20_state *seed,volatile char *abort);
+BIGNUM_API int32_t GenerateSafePrimeCsv(const char *csv_path,
+  uint64_t max_pair_count,
+  uint64_t nbits,
+  uint64_t mr_its,
+  uint64_t *key,
+  volatile char *cancel);
 #endif
