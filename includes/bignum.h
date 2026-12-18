@@ -190,6 +190,8 @@ BIGNUM_API void GenerateRsaKeys(uint64_t nbits,uint64_t nits_mr,bit_array **publ
                                 bit_array **dq,bit_array **qInv,cha_cha_20_state *ccstate,
                                 volatile char *cancel);
 BIGNUM_API bit_array *CiosPowModBitArrays(bit_array *base,bit_array *exponent,bit_array *mod,volatile char *cancel);
+BIGNUM_API bit_array *CiosPowR2ModBitArrays(bit_array *base,bit_array *exponent,bit_array *mod,bit_array *r2mod,
+                                            volatile char *cancel);
 BIGNUM_API bit_array *CRTPowModBitArrays(bit_array *cipher,bit_array *p,bit_array *q,bit_array *d,
                                          bit_array *dp,bit_array *dq,bit_array *qInv,
                                          volatile char *cancel);
@@ -209,9 +211,14 @@ BIGNUM_API void GetSafePrimePair(bit_array **safe_prime_p,bit_array **prime_q,ui
 BIGNUM_API void SafePrimeSearch(bit_array **safe_prime_p,bit_array **prime_q,double *primes,
                                 uint64_t mr_its,cha_cha_20_state *seed,volatile char *abort);
 BIGNUM_API int32_t GenerateSafePrimeCsv(const char *csv_path,
-  uint64_t max_pair_count,
-  uint64_t nbits,
-  uint64_t mr_its,
-  uint64_t *key,
-  volatile char *cancel);
+                                        uint64_t max_pair_count,
+                                        uint64_t nbits,
+                                        uint64_t mr_its,
+                                        uint64_t *key,
+                                        volatile char *cancel);
+BIGNUM_API bit_array *ComputeGeneratorOrderQ(bit_array *p,bit_array *q,volatile char *cancel);
+BIGNUM_API bit_array *DHPrivateKey(bit_array *q,cha_cha_20_state *ccs);
+BIGNUM_API bit_array *DHPublicKey(bit_array *x_priv,bit_array *g,bit_array *p,volatile char *cancel);
+BIGNUM_API char DHValidatePeerPublicKey(bit_array *y_peer,bit_array *p,bit_array *q,volatile char *cancel);
+BIGNUM_API bit_array *DHSharedSecret(bit_array *x_priv,bit_array *y_peer,bit_array *p,volatile char *cancel);
 #endif
